@@ -1,0 +1,70 @@
+:root {
+  /* PALETA MEDELLIN */
+  --bg-header-med: #293c3c;
+  --medellin-1: #23bbbb;
+  --medellin-2: #339191;
+  --medellin-3: #356666;
+
+  /* PALETA CALI */
+  --bg-header-cali: #2E5C49;
+  --cali-1: #01db81;
+  --cali-2: #1eb375;
+  --cali-3: #2E8A63;
+
+  /* PALETA BARRANQUILLA */
+  --bg-header-barra: #5C5A2E;
+  --barranquilla-1: #DBD201;
+  --barranquilla-2: #B3AE1E;
+  --barraquilla-3: #8A872E;
+}
+
+/* MEDELLIN */
+.bg-header-med {
+  background-color: var(--bg-header-med);
+}
+
+.bg-medellin-1 {
+  background-color: var(--medellin-1);
+}
+
+.bg-medellin-2 {
+  background-color: var(--medellin-2);
+}
+
+.bg-medellin-3 {
+  background-color: var(--medellin-3);
+}
+
+/* CALI */
+.bg-header-cali {
+  background-color: var(--bg-header-cali);
+}
+.bg-cali-1 {
+  background-color: var(--cali-1);
+}
+
+.bg-cali-2 {
+  background-color: var(--cali-2);
+}
+
+.bg-cali-3 {
+  background-color: var(--cali-3);
+}
+
+
+/* BARRANQUILLA */
+.bg-header-barra {
+  background-color: var(--bg-header-barra);
+}
+.bg-barranquilla-1 {
+  background-color: var(--barranquilla-1);
+}
+
+.bg-barranquilla-2 {
+  background-color: var(--barranquilla-2);
+}
+
+.bg-barranquilla-3 {
+  background-color: var(--barraquilla-3);
+}
+

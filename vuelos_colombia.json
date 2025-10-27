@@ -1,0 +1,52 @@
+[
+  {
+    "nombre_aeropuerto": "Aeropuerto Internacional El Dorado",
+    "ciudad_destino": "Medellin",
+    "departamento": "Antioquia",
+    "latitud": 6.1645,
+    "longitud": -75.4231,
+    "elevacion_metros": 2142,
+    "tipo_vuelo": "Nacional",
+    "costo_vuelo": 100000
+  },
+  {
+    "nombre_aeropuerto": "Aeropuerto Internacional Alfonso Bonilla Aragón",
+    "ciudad_destino": "Cali",
+    "departamento": "Valle del Cauca",
+    "latitud": 3.5432,
+    "longitud": -76.3816,
+    "elevacion_metros": 964,
+    "tipo_vuelo": "Nacional",
+    "costo_vuelo": 90000
+  },
+  {
+    "nombre_aeropuerto": "Aeropuerto Internacional Ernesto Cortissoz",
+    "ciudad_destino": "Barranquilla",
+    "departamento": "Atlántico",
+    "latitud": 10.8896,
+    "longitud": -74.7808,
+    "elevacion_metros": 30,
+    "tipo_vuelo": "Nacional",
+    "costo_vuelo": 150000
+  },
+  {
+    "nombre_aeropuerto": "Aeropuerto Internacional Gustavo Rojas Pinilla",
+    "ciudad_destino": "San Andres",
+    "departamento": "Archipiélago de San Andrés",
+    "latitud": 12.5836,
+    "longitud": -81.7112,
+    "elevacion_metros": 6,
+    "tipo_vuelo": "Nacional",
+    "costo_vuelo": 250000
+  },
+  {
+    "nombre_aeropuerto": "Aeropuerto Internacional Rafael Núñez",
+    "ciudad_destino": "Cartagena",
+    "departamento": "Bolívar",
+    "latitud": 10.4424,
+    "longitud": -75.513,
+    "elevacion_metros": 1,
+    "tipo_vuelo": "Nacional",
+    "costo_vuelo": 180000
+  }
+]
