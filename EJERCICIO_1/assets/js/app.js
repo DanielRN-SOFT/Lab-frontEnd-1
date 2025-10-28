@@ -50,10 +50,67 @@ document.addEventListener("DOMContentLoaded", () => {
     colRuleta.style.background = colRuleta_color;
   }
 
+  function asignarBordeError(inp) {
+    inp.classList.remove();
+    inp.classList.add("border", "border-danger");
+  }
+
+  function asignarBordeSuccess(inp) {
+    inp.classList.remove("border-danger");
+    inp.classList.add("border-success");
+  }
+
+  function crearBtn() {
+    const btnLiquidar = document.createElement("button");
+    btnLiquidar.classList.add("btn", "btn-primary", "mt-2", "w-100", "fw-bold");
+    btnLiquidar.setAttribute("id", "btnLiquidar");
+    btnLiquidar.textContent = "Liquidar tiquete";
+    bodyPasajeros.appendChild(btnLiquidar);
+    return btnLiquidar;
+  }
+
+  function crearSelect(contLabel, optiones, IDselect, capa) {
+    const label = document.createElement("label");
+    label.classList.add("form-label");
+    label.textContent = contLabel;
+    const selectSillas = document.createElement("select");
+    selectSillas.classList.add("form-select");
+    selectSillas.setAttribute("name", IDselect);
+    selectSillas.setAttribute("id", IDselect);
+    optiones.forEach((opcion) => {
+      let opcionSelect = document.createElement("option");
+      opcionSelect.setAttribute("value", opcion);
+      opcionSelect.textContent = opcion;
+      selectSillas.appendChild(opcionSelect);
+    });
+
+    capa.appendChild(label);
+    capa.appendChild(selectSillas);
+
+    return selectSillas;
+  }
+
+  function alertaError(mensaje) {
+    Swal.fire({
+      title: "Error",
+      text: mensaje,
+      icon: "error",
+    });
+  }
+
+  function crearElementoLista(titulo, textContent, capa) {
+    const li = document.createElement("li");
+    li.classList.add("list-group-item");
+    li.textContent = titulo + textContent;
+    capa.appendChild(li);
+  }
+
   // VARIABLES DE CONTABILIDAD
   let valorDestino = 0;
   let valorPesoAdicional = 0;
   let valorSilla = 0;
+  let valorTotal = 0;
+  let valorExceso = 0;
 
   // ! HEADER
   const header = document.createElement("header");
@@ -227,59 +284,12 @@ document.addEventListener("DOMContentLoaded", () => {
   // ! EVENTO DEL BOTON
   llamarEventoBtn(btnLiquidar);
 
-  function asignarBordeError(inp) {
-    inp.classList.remove();
-    inp.classList.add("border", "border-danger");
-  }
-
-  function asignarBordeSuccess(inp) {
-    inp.classList.remove("border-danger");
-    inp.classList.add("border-success");
-  }
-
-  function crearBtn() {
-    const btnLiquidar = document.createElement("button");
-    btnLiquidar.classList.add("btn", "btn-primary", "mt-2", "w-100", "fw-bold");
-    btnLiquidar.setAttribute("id", "btnLiquidar");
-    btnLiquidar.textContent = "Liquidar tiquete";
-    bodyPasajeros.appendChild(btnLiquidar);
-    return btnLiquidar;
-  }
-
-  function crearSelect(contLabel, optiones, IDselect, capa) {
-    const label = document.createElement("label");
-    label.classList.add("form-label");
-    label.textContent = contLabel;
-    const selectSillas = document.createElement("select");
-    selectSillas.classList.add("form-select");
-    selectSillas.setAttribute("name", IDselect);
-    selectSillas.setAttribute("id", IDselect);
-    optiones.forEach((opcion) => {
-      let opcionSelect = document.createElement("option");
-      opcionSelect.setAttribute("value", opcion);
-      opcionSelect.textContent = opcion;
-      selectSillas.appendChild(opcionSelect);
-    });
-
-    capa.appendChild(label);
-    capa.appendChild(selectSillas);
-
-    return selectSillas;
-  }
-
-  function alertaError() {
-    Swal.fire({
-      title: "Error",
-      text: "Todos los campos son obligatorios",
-      icon: "error",
-    });
-  }
-
   function llamarEventoBtn(btn) {
     btn.addEventListener("click", (e) => {
       e.preventDefault();
       // VALOR DEL SELECT DESTINO
-      let selectDestino = document.querySelector("#destino").value;
+      const selectDestino = document.querySelector("#destino");
+      const textoDestino = selectDestino.value;
 
       // CANTIDAD DE PASAJEROS
       let cantidadPasajeros =
@@ -287,61 +297,134 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // VALIDAR QUE LOS CAMPOS CONTENGAN DATOS
       if (valorDestino.length === 0 || cantidadPasajeros.length === 0) {
-        alertaError();
+        alertaError("Todos los campos son obligatorios");
         return;
       }
+
       if (
         document.querySelector("#peso") &&
         document.querySelector("#sillas")
       ) {
         // PESO DE LAS MALETAS
         let InpPesoMaletas = document.querySelector("#peso");
-        let pesoMaletas = InpPesoMaletas.value;
+        let pesoMaletas = parseInt(InpPesoMaletas.value);
 
         // SELECT DE SILLAS
         let selectSillas = document.querySelector("#sillas");
         let silla = selectSillas.value;
 
         if (
-          valorDestino.length === 0 ||
+          textoDestino.length === 0 ||
           cantidadPasajeros.length === 0 ||
           pesoMaletas.length === 0 ||
           silla.length === 0
         ) {
-          asignarBordeError(InpPesoMaletas)
-          asignarBordeError(selectSillas)
-          alertaError();
+          if (textoDestino.length === 0) {
+            asignarBordeError(selectDestino);
+          }
+
+          if (cantidadPasajeros.length === 0) {
+            asignarBordeError(inpCantidadPasajeros);
+          }
+
+          if (pesoMaletas.length === 0) {
+            asignarBordeError(InpPesoMaletas);
+          }
+
+          if (silla.length === 0) {
+            asignarBordeError(selectSillas);
+          }
+          alertaError("Todos los campos son obligatorios");
           return;
         } else {
+          // VALIDACION NUMERICA
+          if (isNaN(cantidadPasajeros)) {
+            alertaError(
+              "Ingrese un valor numerico en la cantidad de pasajeros"
+            );
+            return;
+          }
+
+          if (isNaN(pesoMaletas)) {
+            alertaError("Ingrese un valor numerico en el peso de las maletas");
+            return;
+          }
+
+          // ESTILOS DE LOS INPUT
+          asignarBordeSuccess(selectDestino);
+          asignarBordeSuccess(inpCantidadPasajeros);
           asignarBordeSuccess(InpPesoMaletas);
           asignarBordeSuccess(selectSillas);
+
+          // EVITAR REPETIR LA CREACION DE LA MISMA CAPA
+          if (document.querySelector("#capaTiquete")) {
+            const capaTiquete = document.querySelector("#capaTiquete");
+            capaTiquete.remove();
+          }
+
+          if (pesoMaletas > 50) {
+            valorExceso = pesoMaletas - 50;
+            valorPesoAdicional = 15000 * valorExceso;
+          } else {
+            valorPesoAdicional = 0;
+          }
+
+          if (silla === "Ejecutiva") {
+            valorSilla = cantidadPasajeros * 20000;
+          }
+
+          if (silla === "VIP") {
+            valorSilla = cantidadPasajeros * 40000;
+          }
+
+          valorTotal = valorDestino + valorPesoAdicional + valorSilla;
+
+          // CREAR CAPA PARA EL TIQUETE
+          const capaTiquete = document.createElement("div");
+          capaTiquete.setAttribute("id", "capaTiquete");
+          capaTiquete.classList.add("container");
+
+          // CREAR IMG DEL TIQUETE
           const imgTiquete = document.createElement("img");
-          imgTiquete.setAttribute("src", "./assets/img/tiquete.jpg");
+          imgTiquete.setAttribute("src", "./assets/img/tiquete.png");
           imgTiquete.classList.add("img-fluid", "rounded");
-          colPasajeros.appendChild(imgTiquete);
+          capaTiquete.appendChild(imgTiquete);
+          colPasajeros.appendChild(capaTiquete);
+
+          // CREAR LISTA
+          const lista = document.createElement("ul");
+          lista.classList.add("list-group");
+          capaTiquete.appendChild(lista);
+
+          // ELEMENTOS DE LA LISTA
+          crearElementoLista("Valor del destino: ", valorDestino, lista);
+          crearElementoLista(
+            "Valor del peso adicional: ",
+            valorPesoAdicional,
+            lista
+          );
+          crearElementoLista("Valor de la silla: ", valorSilla, lista);
+          crearElementoLista("Valor total: ", valorTotal, lista);
+
+          //
         }
       }
-
-      console.log(cantidadPasajeros);
     });
   }
 
-  // ? EVENTO DE LA CANTIDAD DE PASAJEROS
+  // ? EVENTO PARA AGREGAR LOS CAMPOS FALTANTES
   inpCantidadPasajeros.addEventListener("blur", () => {
     if (inpCantidadPasajeros.value.length === 0) {
-      // ESTILO DE ERROR
-      asignarBordeError(inpCantidadPasajeros);
       capaInputs.innerHTML = "";
     } else {
-      // ESTILO DE SUCCESS
-      asignarBordeSuccess(inpCantidadPasajeros);
+      capaInputs.innerHTML = "";
       // ELIMINAR EL BOTON
       let btnLiquidar = document.querySelector("#btnLiquidar");
       btnLiquidar.remove();
 
       // CREAR LOS NUEVOS INPUTS
       const inpPeso = crearCampo("Peso de las maletas", "peso", capaInputs);
-      const pesoMaletas = inpPeso.value;
+      // const pesoMaletas = inpPeso.value;
 
       // OPCIONES DEL SELECT
       const opciones = ["Normal", "Ejecutiva", "VIP"];
@@ -351,7 +434,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "sillas",
         capaInputs
       );
-      const silla = selectSillas.value;
+      // const silla = selectSillas.value;
 
       // VOLVER A CREAR EL BOTON
       btnLiquidar = crearBtn();
@@ -362,7 +445,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
   });
-
 
   // ======================================================
   // ! COL RULETA
