@@ -2,9 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let productos = [];
   let producto = {};
   let cantidad = 0;
-
-  // ! CAPA CONTENEDORA
-  const main = document.querySelector("#contenedorMain");
+  let vefClickCantidad = false;
 
   // ! Funcion de crear card
   function crearCard(id, titulo, nombre, descripcion, precio, imagen) {
@@ -64,6 +62,94 @@ document.addEventListener("DOMContentLoaded", () => {
     return card;
   }
 
+  function agregarCarrito(
+    i,
+    btnClase,
+    capaCantidad,
+    inpCantidad,
+    elemento,
+    nombreInput,
+    cardBodyEle,
+    cardGeneral
+  ) {
+    // EVENTOS
+    let btn = document.querySelectorAll("." + btnClase);
+
+    // TODO Intento de deshabilitar todos los botones
+    //  let btnGeneral = document.querySelectorAll(".btn");
+
+    //  btnGeneral[i].addEventListener("click", (e) => {
+    //       btnGeneral.forEach((b, e) => {
+    //         if (btnGeneral[i] != i) {
+    //           b.disabled = true;
+    //         }
+    //       });
+    //  })
+    btn[i].addEventListener("click", (e) => {
+      e.preventDefault();
+
+      let capaInput = document.querySelector("#" + capaCantidad + elemento.id);
+
+      if (
+        document.querySelector("#" + capaCantidad + elemento.id) &&
+        document.querySelector("#" + inpCantidad + elemento.id)
+      ) {
+        let input = document.querySelector("#" + inpCantidad + elemento.id);
+        cantidad = parseInt(input.value);
+        capaInput.innerHTML = "";
+      }
+      let atributo = btn[i].getAttribute("id");
+      let input = crearInput("Cantidad", nombreInput + elemento.id, capaInput);
+
+      if (cantidad > 0 && vefClickCantidad) {
+        vefClickCantidad = false;
+        let cardBody = document.querySelectorAll("." + cardBodyEle);
+        cardGeneral.classList.add("border", "border-success", "border-5");
+        // cardBody[i].removeChild(capaInput)
+
+        let nuevaCapa = document.createElement("div");
+        nuevaCapa.classList.add("mb-2");
+
+        let span = document.createElement("span");
+        span.classList.add("fw-bold");
+        span.textContent = cantidad;
+
+        let parrafo = document.createElement("p");
+        parrafo.classList.add("card-text");
+        parrafo.textContent = "Cantidad: ";
+        parrafo.appendChild(span);
+        nuevaCapa.appendChild(parrafo);
+
+        cardBody[i].replaceChild(nuevaCapa, capaInput);
+
+        
+        // AGREGAR AL CARRITO
+          producto = {
+            id: elemento.id,
+            nombre: elemento.nombre,
+            precio: elemento.precio,
+            cantidad: cantidad,
+          };
+          productos.push(producto);
+          btn[i].disabled = true;
+          console.log(productos);
+          cantidad = 0; 
+          return;
+        
+      }else if(vefClickCantidad && isNaN(cantidad)){
+        Swal.fire({
+          title: "¡ERROR!",
+          text: "Por favor ingrese una cantidad valida",
+          icon: "error"
+        })
+      }
+
+      if(!vefClickCantidad){
+        vefClickCantidad = true;
+      }
+    });
+  }
+
   function crearInput(textContent, id, capa) {
     const label = document.createElement("label");
     label.textContent = textContent;
@@ -84,201 +170,9 @@ document.addEventListener("DOMContentLoaded", () => {
     return titulo;
   }
 
-  // ! Peticion
-  fetch("menu.json")
-    .then((response) => response.json())
-    .then((result) => {
-      result.pizzas.forEach((pizza, i) => {
-        let cardPizza = crearCard(
-          pizza.id,
-          "pizza",
-          pizza.nombre,
-          pizza.descripcion,
-          pizza.precio,
-          pizza.imagen
-        );
-        let col = document.createElement("div");
-        col.classList.add(
-          "col-sm-4",
-          "d-flex",
-          "align-items-stretch",
-          "m-4",
-          "mx-auto"
-        );
-        rowPizzas.appendChild(col);
+  // ! CAPA CONTENEDORA
+  const main = document.querySelector("#contenedorMain");
 
-        col.appendChild(cardPizza);
-
-        // EVENTOS
-        let btnPizza = document.querySelectorAll(".pizza");
-        btnPizza[i].addEventListener("click", (e) => {
-          e.preventDefault();
-
-          let capaInput = document.querySelector("#Capapizza" + pizza.id);
-
-          if (
-            document.querySelector("#Capapizza" + pizza.id) &&
-            document.querySelector("#InpPizza" + pizza.id)
-          ) {
-            let inputPizza = document.querySelector("#InpPizza" + pizza.id);
-            cantidad = parseInt(inputPizza.value);
-            capaInput.innerHTML = "";
-          }
-          let atributoPizza = btnPizza[i].getAttribute("id");
-          let inputPizza = crearInput(
-            "Cantidad",
-            "InpPizza" + pizza.id,
-            capaInput
-          );
-          console.log(inputPizza);
-
-          if (cantidad > 0) {
-            let cardBody = document.querySelectorAll(".cardpizza");
-            cardPizza.classList.add("border", "border-success", "border-5");
-            // cardBody[i].removeChild(capaInput)
-
-            let nuevaCapa = document.createElement("div");
-            nuevaCapa.classList.add("mb-2");
-
-            let span = document.createElement("span");
-            span.classList.add("fw-bold");
-            span.textContent = cantidad;
-
-            let parrafo = document.createElement("p");
-            parrafo.classList.add("card-text");
-            parrafo.textContent = "Cantidad: ";
-            parrafo.appendChild(span);
-            nuevaCapa.appendChild(parrafo);
-
-           cardBody[i].replaceChild(nuevaCapa, capaInput)
-
-            if (pizza.id == atributoPizza) {
-              console.log(pizza.id);
-              producto = {
-                nombre: pizza.nombre,
-                precio: pizza.precio,
-                cantidad: cantidad,
-              };
-              productos.push(producto);
-              btnPizza[i].disabled = true;
-              console.log(productos);
-              cantidad = 0;
-            }
-          }
-        });
-      });
-
-      result.refrescos.forEach((refresco, i) => {
-        let cardRefrescos = crearCard(
-          refresco.id,
-          "refrescos",
-          refresco.nombre,
-          refresco.descripcion,
-          refresco.precio,
-          refresco.imagen
-        );
-
-        let col = document.createElement("div");
-        col.classList.add(
-          "col-sm-3",
-          "d-flex",
-          "align-items-stretch",
-          "mt-3",
-          "mx-auto",
-          "m-4"
-        );
-        col.appendChild(cardRefrescos);
-        rowRefrescos.appendChild(col);
-
-        // EVENTOS
-        let btnRefrescos = document.querySelectorAll(".refrescos");
-        btnRefrescos[i].addEventListener("click", (e) => {
-          e.preventDefault();
-
-          let capaInput = document.querySelector(
-            "#Caparefrescos" + refresco.id
-          );
-          if (
-            document.querySelector("#Caparefrescos" + refresco.id) &&
-            document.querySelector("#InpRefresco" + refresco.id)
-          ) {
-            let inputRefrescos = document.querySelector("#InpRefresco" + refresco.id);
-            cantidad = parseInt(inputRefrescos.value);
-            capaInput.innerHTML = "";
-          }
-
-          let atributoRefrescos = btnRefrescos[i].getAttribute("id");
-          let inputRefrescos = crearInput(
-            "Cantidad",
-            "InpRefresco" + refresco.id,
-            capaInput
-          );
-          console.log(inputRefrescos)
-        
-
-          if (cantidad > 0) {
-            let cardBody = document.querySelectorAll(".cardrefrescos");
-            console.log(cardBody)
-            cardRefrescos.classList.add("border", "border-success", "border-5");
-            // cardBody[i].removeChild(capaInput)
-
-            let nuevaCapa = document.createElement("div");
-            nuevaCapa.classList.add("mb-2");
-
-            let span = document.createElement("span");
-            span.classList.add("fw-bold");
-            span.textContent = cantidad;
-
-            let parrafo = document.createElement("p");
-            parrafo.classList.add("card-text");
-            parrafo.textContent = "Cantidad: ";
-            parrafo.appendChild(span);
-            nuevaCapa.appendChild(parrafo);
-
-            cardBody[i].replaceChild(nuevaCapa, capaInput);
-
-            if (refresco.id == atributoRefrescos) {
-            
-              producto = {
-                nombre: refresco.nombre,
-                precio: refresco.precio,
-                cantidad: cantidad,
-              };
-              productos.push(producto);
-              btnRefrescos[i].disabled = true;  
-              cantidad = 0;
-            }
-          }
-        });
-      });
-
-      result.postres.forEach((postre, i) => {
-        if (i === 0) {
-        }
-        let cardPostres = crearCard(
-          postre.id,
-          "postre",
-          postre.nombre,
-          postre.descripcion,
-          postre.precio,
-          postre.imagen
-        );
-
-        let col = document.createElement("div");
-        col.classList.add(
-          "col-sm-4",
-          "d-flex",
-          "align-items-stretch",
-          "mt-3",
-          "mx-auto",
-          "m-4"
-        );
-        col.appendChild(cardPostres);
-        rowPostres.appendChild(col);
-
-       
-      });
-    });
 
   //=======================================
   // PIZZAS
@@ -316,4 +210,112 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let tituloPostres = crearTitulo("Postres");
   rowPostres.appendChild(tituloPostres);
+
+
+
+  // ! Peticion
+  fetch("menu.json")
+    .then((response) => response.json())
+    .then((result) => {
+      result.pizzas.forEach((pizza, i) => {
+        let cardPizza = crearCard(
+          pizza.id,
+          "pizza",
+          pizza.nombre,
+          pizza.descripcion,
+          pizza.precio,
+          pizza.imagen
+        );
+        let col = document.createElement("div");
+        col.classList.add(
+          "col-sm-4",
+          "d-flex",
+          "align-items-stretch",
+          "m-4",
+          "mx-auto"
+        );
+        rowPizzas.appendChild(col);
+
+        col.appendChild(cardPizza);
+
+        agregarCarrito(
+          i,
+          "pizza",
+          "Capapizza",
+          "InpPizza",
+          pizza,
+          "InpPizza",
+          "cardpizza",
+          cardPizza
+        );
+      });
+
+      result.refrescos.forEach((refresco, i) => {
+        let cardRefrescos = crearCard(
+          refresco.id,
+          "refrescos",
+          refresco.nombre,
+          refresco.descripcion,
+          refresco.precio,
+          refresco.imagen
+        );
+
+        let col = document.createElement("div");
+        col.classList.add(
+          "col-sm-3",
+          "d-flex",
+          "align-items-stretch",
+          "mt-3",
+          "mx-auto",
+          "m-4"
+        );
+        col.appendChild(cardRefrescos);
+        rowRefrescos.appendChild(col);
+
+        agregarCarrito(
+          i,
+          "refrescos",
+          "Caparefrescos",
+          "InpRefresco",
+          refresco,
+          "InpRefresco",
+          "cardrefrescos",
+          cardRefrescos
+        );
+      });
+
+      result.postres.forEach((postre, i) => {
+        let cardPostres = crearCard(
+          postre.id,
+          "postres",
+          postre.nombre,
+          postre.descripcion,
+          postre.precio,
+          postre.imagen
+        );
+
+        let col = document.createElement("div");
+        col.classList.add(
+          "col-sm-4",
+          "d-flex",
+          "align-items-stretch",
+          "mt-3",
+          "mx-auto",
+          "m-4"
+        );
+        col.appendChild(cardPostres);
+        rowPostres.appendChild(col);
+
+         agregarCarrito(
+           i,
+           "postres",
+           "Capapostres",
+           "InpPostre",
+           postre,
+           "InpPostre",
+           "cardpostres",
+           cardPostres
+         );
+      });
+    });
 });
