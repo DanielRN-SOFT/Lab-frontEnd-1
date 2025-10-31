@@ -1,0 +1,106 @@
+{
+  "pizzas": [
+    {
+      "id": 1,
+      "nombre": "Pizza Margarita",
+      "descripcion": "Clásica pizza con salsa de tomate, mozzarella fresca y hojas de albahaca.",
+      "precio": 28000,
+      "imagen": "./assets/img/pizza1.jpg"
+    },
+    {
+      "id": 2,
+      "nombre": "Pizza Pepperoni",
+      "descripcion": "Pizza con base de tomate, abundante queso mozzarella y rodajas de pepperoni crujiente.",
+      "precio": 32000,
+      "imagen": "./assets/img/pizza2.jpg"
+    },
+    {
+      "id": 3,
+      "nombre": "Pizza Hawaiana",
+      "descripcion": "Combinación de jamón, piña y queso mozzarella sobre una salsa dulce de tomate.",
+      "precio": 30000,
+      "imagen": "./assets/img/pizza3.png"
+    },
+    {
+      "id": 4,
+      "nombre": "Pizza Cuatro Quesos",
+      "descripcion": "Mezcla de mozzarella, parmesano, gorgonzola y cheddar sobre una base cremosa.",
+      "precio": 35000,
+      "imagen": "./assets/img/pizza4.webp"
+    },
+    {
+      "id": 5,
+      "nombre": "Pizza Vegetariana",
+      "descripcion": "Pizza saludable con champiñones, pimientos, aceitunas, cebolla y queso mozzarella.",
+      "precio": 31000,
+      "imagen": "./assets/img/pizza5.jpg"
+    }
+  ],
+  "refrescos": [
+    {
+      "id": 1,
+      "nombre": "Coca-Cola",
+      "descripcion": "Refresco gaseoso clásico sabor cola, servido bien frío.",
+      "precio": 5000,
+      "imagen": "./assets/img/bebida1.webp"
+    },
+    {
+      "id": 2,
+      "nombre": "Sprite",
+      "descripcion": "Bebida gaseosa con sabor a limón y lima, refrescante y ligera.",
+      "precio": 5000,
+      "imagen": "./assets/img/bebida2.jpg"
+    },
+    {
+      "id": 3,
+      "nombre": "Agua Mineral",
+      "descripcion": "Agua natural con gas, ideal para acompañar cualquier comida.",
+      "precio": 4000,
+      "imagen": "./assets/img/bebida3.png"
+    },
+    {
+      "id": 4,
+      "nombre": "Jugo de Naranja Natural",
+      "descripcion": "Jugo exprimido 100% natural, sin azúcar añadida.",
+      "precio": 6000,
+      "imagen": "./assets/img/bebida4.png"
+    }
+  ],
+  "postres": [
+    {
+      "id": 1,
+      "nombre": "Tiramisú",
+      "descripcion": "Postre italiano con capas de bizcocho, café y crema de mascarpone.",
+      "precio": 12000,
+      "imagen": "./assets/img/postre1.jpg"
+    },
+    {
+      "id": 2,
+      "nombre": "Cheesecake de Fresa",
+      "descripcion": "Pastel de queso cremoso con cobertura de salsa de fresa natural.",
+      "precio": 11000,
+      "imagen": "./assets/img/postre2.avif"
+    },
+    {
+      "id": 3,
+      "nombre": "Brownie con Helado",
+      "descripcion": "Delicioso brownie de chocolate caliente con una bola de helado de vainilla.",
+      "precio": 13000,
+      "imagen": "./assets/img/postre3.png"
+    },
+    {
+      "id": 4,
+      "nombre": "Helado Artesanal",
+      "descripcion": "Helado casero disponible en sabores de vainilla, chocolate o fresa.",
+      "precio": 9000,
+      "imagen": "./assets/img/postre4.jpeg"
+    },
+    {
+      "id": 5,
+      "nombre": "Flan de Caramelo",
+      "descripcion": "Tradicional flan con suave textura y cobertura de caramelo líquido.",
+      "precio": 10000,
+      "imagen": "./assets/img/postre5.webp"
+    }
+  ]
+}

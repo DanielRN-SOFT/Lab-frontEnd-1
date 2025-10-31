@@ -205,7 +205,7 @@ document.addEventListener("DOMContentLoaded", () => {
   selectDestino.appendChild(opcionDefault);
 
   // ! CIUDADES DEL SELECT
-  fetch("../../vuelos_colombia.json")
+  fetch("vuelos_colombia.json")
     .then((respuesta) => {
       return respuesta.json();
     })
