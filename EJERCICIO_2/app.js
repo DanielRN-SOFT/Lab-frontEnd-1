@@ -98,7 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
         cantidad = parseInt(input.value);
         capaInput.innerHTML = "";
       }
-      let atributo = btn[i].getAttribute("id");
+      // let atributo = btn[i].getAttribute("id");
       let input = crearInput("Cantidad", nombreInput + elemento.id, capaInput);
 
       if (cantidad > 0 && vefClickCantidad) {
@@ -211,6 +211,22 @@ document.addEventListener("DOMContentLoaded", () => {
   let tituloPostres = crearTitulo("Postres");
   rowPostres.appendChild(tituloPostres);
 
+  // ! LIQUIDAR PEDIDO
+  let btnLiquidar = document.querySelector("#btnLiquidar");
+  btnLiquidar.addEventListener("click", (e) => {
+    e.preventDefault();
+    if(productos.length === 0){
+      Swal.fire({
+          title: "¡ERROR!",
+          text: "Agregue por lo menos un producto",
+          icon: "error"
+      })
+      return;
+    }
+    localStorage.setItem("productos",JSON.stringify(productos))
+    window.location.href = "./carrito.html";
+   
+  })
 
 
   // ! Peticion
