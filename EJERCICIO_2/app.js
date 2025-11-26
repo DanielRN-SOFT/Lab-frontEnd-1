@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // CARD GENERAL
     let card = document.createElement("div");
     card.setAttribute("id", titulo + id);
-    card.classList.add("card", "h-100");
+    card.classList.add("card", "h-100", "shadow");
 
     // IMAGEN
     const img = document.createElement("img");
@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // BOTON DE AGREGAR
     const btnAgregar = document.createElement("button");
-    btnAgregar.classList.add("btn", "btn-primary", titulo);
+    btnAgregar.classList.add("btn", "btn-primary", "fw-bold", titulo);
     btnAgregar.setAttribute("id", id);
     btnAgregar.textContent = "Agregar";
     cardBody.appendChild(btnAgregar);
@@ -75,16 +75,6 @@ document.addEventListener("DOMContentLoaded", () => {
     // EVENTOS
     let btn = document.querySelectorAll("." + btnClase);
 
-    // TODO Intento de deshabilitar todos los botones
-    //  let btnGeneral = document.querySelectorAll(".btn");
-
-    //  btnGeneral[i].addEventListener("click", (e) => {
-    //       btnGeneral.forEach((b, e) => {
-    //         if (btnGeneral[i] != i) {
-    //           b.disabled = true;
-    //         }
-    //       });
-    //  })
     btn[i].addEventListener("click", (e) => {
       e.preventDefault();
 
@@ -98,14 +88,14 @@ document.addEventListener("DOMContentLoaded", () => {
         cantidad = parseInt(input.value);
         capaInput.innerHTML = "";
       }
-      // let atributo = btn[i].getAttribute("id");
+     
       let input = crearInput("Cantidad", nombreInput + elemento.id, capaInput);
 
       if (cantidad > 0 && vefClickCantidad) {
         vefClickCantidad = false;
         let cardBody = document.querySelectorAll("." + cardBodyEle);
         cardGeneral.classList.add("border", "border-success", "border-5");
-        // cardBody[i].removeChild(capaInput)
+        
 
         let nuevaCapa = document.createElement("div");
         nuevaCapa.classList.add("mb-2");
@@ -128,6 +118,8 @@ document.addEventListener("DOMContentLoaded", () => {
             id: elemento.id,
             nombre: elemento.nombre,
             precio: elemento.precio,
+            descripcion: elemento.descripcion,
+            imagen: elemento.imagen,
             cantidad: cantidad,
           };
           productos.push(producto);
@@ -217,8 +209,8 @@ document.addEventListener("DOMContentLoaded", () => {
     e.preventDefault();
     if(productos.length === 0){
       Swal.fire({
-          title: "¡ERROR!",
-          text: "Agregue por lo menos un producto",
+          title: "Ocurrio un error...",
+          text: "Agregue por lo menos un producto al carrito",
           icon: "error"
       })
       return;

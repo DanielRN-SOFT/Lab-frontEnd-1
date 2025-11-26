@@ -3,7 +3,7 @@
     {
       "id": 1,
       "nombre": "Pizza Margarita",
-      "descripcion": "Clásica pizza con salsa de tomate, mozzarella fresca y hojas de albahaca.",
+      "descripcion": "Clásica Pizza con salsa de tomate, mozzarella fresca y hojas de albahaca.",
       "precio": 28000,
       "imagen": "./assets/img/pizza1.jpg"
     },
@@ -17,14 +17,14 @@
     {
       "id": 3,
       "nombre": "Pizza Hawaiana",
-      "descripcion": "Combinación de jamón, piña y queso mozzarella sobre una salsa dulce de tomate.",
+      "descripcion": "Pizza con combinación de jamón, piña y queso mozzarella sobre una salsa dulce de tomate.",
       "precio": 30000,
       "imagen": "./assets/img/pizza3.png"
     },
     {
       "id": 4,
       "nombre": "Pizza Cuatro Quesos",
-      "descripcion": "Mezcla de mozzarella, parmesano, gorgonzola y cheddar sobre una base cremosa.",
+      "descripcion": "Pizza con mezcla de mozzarella, parmesano, gorgonzola y cheddar sobre una base cremosa.",
       "precio": 35000,
       "imagen": "./assets/img/pizza4.webp"
     },
@@ -40,28 +40,28 @@
     {
       "id": 1,
       "nombre": "Coca-Cola",
-      "descripcion": "Refresco gaseoso clásico sabor cola, servido bien frío.",
+      "descripcion": "Refresco gaseoso clásico sabor cola, bebida servida bien frío.",
       "precio": 5000,
       "imagen": "./assets/img/bebida1.webp"
     },
     {
       "id": 2,
       "nombre": "Sprite",
-      "descripcion": "Bebida gaseosa con sabor a limón y lima, refrescante y ligera.",
-      "precio": 5000,
+      "descripcion": "Refresco gaseoso con sabor a limón y lima, refrescante y ligera.",
+      "precio": 4500,
       "imagen": "./assets/img/bebida2.jpg"
     },
     {
       "id": 3,
       "nombre": "Agua Mineral",
-      "descripcion": "Agua natural con gas, ideal para acompañar cualquier comida.",
+      "descripcion": "Refresco natural con gas, bebida ideal para acompañar cualquier comida.",
       "precio": 4000,
       "imagen": "./assets/img/bebida3.png"
     },
     {
       "id": 4,
-      "nombre": "Jugo de Naranja Natural",
-      "descripcion": "Jugo exprimido 100% natural, sin azúcar añadida.",
+      "nombre": "Jugo de Naranja",
+      "descripcion": "Jugo exprimido 100% natural, Refresco sin azúcar añadida.",
       "precio": 6000,
       "imagen": "./assets/img/bebida4.png"
     }
@@ -77,28 +77,28 @@
     {
       "id": 2,
       "nombre": "Cheesecake de Fresa",
-      "descripcion": "Pastel de queso cremoso con cobertura de salsa de fresa natural.",
+      "descripcion": "Postre de queso cremoso con cobertura de salsa de fresa natural.",
       "precio": 11000,
       "imagen": "./assets/img/postre2.avif"
     },
     {
       "id": 3,
       "nombre": "Brownie con Helado",
-      "descripcion": "Delicioso brownie de chocolate caliente con una bola de helado de vainilla.",
+      "descripcion": "Delicioso Postre de brownie de chocolate caliente con una bola de helado de vainilla.",
       "precio": 13000,
       "imagen": "./assets/img/postre3.png"
     },
     {
       "id": 4,
       "nombre": "Helado Artesanal",
-      "descripcion": "Helado casero disponible en sabores de vainilla, chocolate o fresa.",
+      "descripcion": "Helado casero disponible en sabores de vainilla, chocolate o fresa. Postre.",
       "precio": 9000,
-      "imagen": "./assets/img/postre4.jpeg"
+      "imagen": "./assets/img/postre4.webp"
     },
     {
       "id": 5,
       "nombre": "Flan de Caramelo",
-      "descripcion": "Tradicional flan con suave textura y cobertura de caramelo líquido.",
+      "descripcion": "Tradicional Postre flan con suave textura y cobertura de caramelo líquido.",
       "precio": 10000,
       "imagen": "./assets/img/postre5.webp"
     }
